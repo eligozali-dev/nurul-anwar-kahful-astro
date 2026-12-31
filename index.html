@@ -36,10 +36,11 @@ td:focus{background:#fff3b0;outline:0}
 #sim{flex:none}
 #hasil td{white-space:normal;font-size:14px;line-height:1.2;padding:1px 4px;vertical-align:middle}#hasil td span{white-space:nowrap}
 #prakiraan{font-size:14px;line-height:1.2;padding:3px 6px}#prakiraan small{font-size:11px}#sim svg{max-height:135px}
+#kop{text-align:center;font-size:10px;line-height:1.55;margin:3px 0 6px}#kop span{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}#kop bdi{font:700 1.35em/1 Amiri,serif;text-transform:none}
 </style></head><body><div id="bar"><label>Tahun H <input id="th" type="number" value="1427" style="width:5em"></label><label>Bulan <select id="bl"></select></label><label>Tgl <input id="tg" type="number" value="29" style="width:3.2em"></label><label>Lokasi <input id="lok" list="kota" placeholder="kabupaten/kota" style="width:12em"></label><datalist id="kota"></datalist><label>LS <input id="ls" style="width:7.5em"></label><label>BT <input id="bt" style="width:8em"></label><label>Ihtiyat <input id="ih" type="number" value="2" style="width:3em"> mnt</label><label>Tinggi tempat <input id="tt" type="number" value="0" style="width:4em"> m</label><button id="cetak">Cetak PDF</button><button id="muat" hidden></button><div id="ket"></div></div>
 <div id="s">
 <h1>HISAB AWAL BULAN <u contenteditable>SYA’BAN</u> TAHUN <u contenteditable>1427</u> MARKAZ <u contenteditable>Pob. P. Ratu</u></h1>
-<p>Hisab/falak awal bulan Hijriyah dengan haqiqi bittahqiq, qoth’i/pasti, data-datanya sangat tepat dan akurat, alat pembantunya menggunakan komputer, dapat menentukan posisi kedudukan bulan dan matahari kapanpun dan dimanapun bersipat internasional, hasilnya dapat di pertanggung jawabkan. Sumber hisab dari kitab falak modern “Nurul Anwar” sistem penggarapan tidak menggunakan buruj melainkan dengan derajat</p>
+<p id="kop"><span>Hisab/falak awal bulan Hijriyah dengan haqiqi bittahqiq, qoth’i/pasti, data-datanya sangat tepat dan akurat, alat pembantunya menggunakan komputer, dapat menentukan</span><span>posisi kedudukan bulan dan matahari kapanpun dan dimanapun bersipat internasional, hasilnya dapat di pertanggung jawabkan. Sumber hisab dari kitab falak modern “Nurul Anwar”</span><span>sistem penggarapan tidak menggunakan buruj melainkan dengan derajat. Karya KH. Noor Ahmad SS, ahli falak asal Jepara, Jawa Tengah <bdi dir="rtl">اللهم اغفر له وارحمه وعافه واعف عنه</bdi></span></p>
 <div class="g" id="t" style="grid-template-columns:34% 37% 29%"><div></div><div></div><div></div></div>
 <div class="g" id="b" style="grid-template-columns:34% 37% 29%;margin-top:-2px"><div></div><div></div><div></div></div>
 </div><script>
@@ -459,8 +460,12 @@ const T=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-siz
 document.getElementById('sim').innerHTML=`<svg viewBox="0 0 320 162">${T(160,11,'Simulasi Matahari dan Hilal saat Ghurub')}<rect x="0" y="112" width="320" height="28" fill="#ddd"/><line x1="0" y1="112" x2="320" y2="112" stroke="#111" stroke-width="1.5"/><line x1="${X(0)}" y1="18" x2="${X(0)}" y2="112" stroke="#999" stroke-dasharray="3 3"/>${T(X(0),123,'Barat')}${T(8,136,'◄ Selatan','start')}${T(312,136,'Utara ►','end')}<circle cx="${sx}" cy="112" r="11" fill="#fff" stroke="#111" stroke-dasharray="3 2"/><path d="M${sx-11} 112a11 11 0 0 1 22 0z" fill="#aaa" stroke="#111"/><line x1="${mx}" y1="${my}" x2="${mx}" y2="112" stroke="#555" stroke-dasharray="2 3"/><g transform="translate(${mx} ${my}) rotate(${ang})"><circle r="10" fill="none" stroke="#bbb"/><path d="M0 -10A10 10 0 0 1 0 10A6 10 0 0 0 0 -10z" fill="#555" stroke="#111"/></g>${T(Math.max(50,Math.min(270,mx)),my-14,'Hilal '+der(o.h))}${T(Math.max(80,Math.min(240,sx)),150,'Matahari '+der(Math.abs(o.as))+' '+arah(o.as))}${T(160,160,'Ukuran piringan diperbesar')}</svg>`;};
 rapat();function rapat(){document.querySelectorAll('.kol td').forEach(c=>{c.style.fontSize='';let f=parseFloat(getComputedStyle(c).fontSize);while(c.scrollWidth>c.clientWidth+1&&f>7){f-=.5;c.style.fontSize=f+'px'}})}
 document.fonts&&document.fonts.ready.then(rapat);
-$('cetak').onclick=()=>window.print();
-onbeforeprint=()=>{s.style.zoom=1;document.documentElement.style.setProperty('--z',Math.min(767/1040,1190/s.offsetHeight).toFixed(3))};
+function kop(){const k=document.getElementById('kop');k.style.fontSize='10px';const w=Math.max(...[...k.children].map(e=>{e.style.width='max-content';const x=e.offsetWidth;e.style.width='';return x}));if(w)k.style.fontSize=(10*(k.clientWidth-2)/w).toFixed(2)+'px'}
+function namaFile(){return['Nurul_Anwar',BLN[$('bl').value-1],$('th').value,(window.markaz||'').replace(/^Kabupaten /,'')].join('_').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,'_').replace(/_+$/,'')}
+let judulAsli=document.title;addEventListener('beforeprint',()=>{if(document.title!=namaFile()){judulAsli=document.title;document.title=namaFile()}});addEventListener('afterprint',()=>document.title=judulAsli);
+document.fonts&&document.fonts.ready.then(kop);setTimeout(kop);
+$('cetak').onclick=()=>{judulAsli=document.title==namaFile()?judulAsli:document.title;document.title=namaFile();window.print()};
+onbeforeprint=()=>{s.style.zoom=1;kop();document.documentElement.style.setProperty('--z',Math.min(767/1040,1190/s.offsetHeight).toFixed(3))};
 onafterprint=()=>fit();
 const fit=()=>s.style.zoom=Math.min(1,document.documentElement.clientWidth/1040);onresize=fit;fit();hitung()
 </script></body></html>
